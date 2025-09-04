@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Контакты - Медицинский центр{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col">
+        <h1>Контакты</h1>
+        <p class="lead">Мы всегда рады помочь вам</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Контактная информация -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">Контактная информация</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Адрес:</h6>
+                    <p>г. Москва</p>
+                </div>
+                <div class="mb-3">
+                    <h6>Телефон:</h6>
+                    <p>+7 (495) 123-45-67</p>
+                </div>
+                <div class="mb-3">
+                    <h6>Email:</h6>
+                    <p>info@inovmed.ru</p>
+                </div>
+                <div class="mb-3">
+                    <h6>Часы работы:</h6>
+                    <p>Пн-Пт: 8:00 - 20:00<br>Сб-Вс: 9:00 - 18:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Карта -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">Как добраться</h5>
+            </div>
+            <div class="card-body">
+                <div class="bg-light rounded" style="height: 300px;">
+                    <div class="h-100 d-flex align-items-center justify-content-center">
+                        <p class="text-muted">Здесь будет карта проезда</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Форма обратной связи -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">Форма обратной связи</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Ваше имя</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Тема</label>
+                        <input type="text" class="form-control" id="subject" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Сообщение</label>
+                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

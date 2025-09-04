@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Запись на прием - Медицинский центр{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Запись на прием</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <p>Пожалуйста, исправьте ошибки в форме:</p>
+                        {{ form.errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.service.id_for_label }}" class="form-label">Услуга</label>
+                            {{ form.service }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.doctor.id_for_label }}" class="form-label">Врач</label>
+                            {{ form.doctor }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.time_date.id_for_label }}" class="form-label">Дата и время</label>
+                        {{ form.time_date }}
+                        <div class="form-text">Выберите удобные дату и время для приема</div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">Записаться на прием</button>
+                        <a href="{% url 'medservices:services_list' %}" class="btn btn-outline-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('select, input');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+    });
+</script>
+{% endblock %}

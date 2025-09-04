@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Услуги - Медицинский центр{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1>Наши медицинские услуги</h1>
+        <p class="lead">Полный спектр диагностических и лечебных процедур</p>
+    </div>
+</div>
+
+<div class="row">
+    {% for service in services %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    {% if service.image %}
+                    <img src="{{ service.image.url }}" class="img-fluid rounded-start h-100 w-100" alt="{{ service.name }}" style="object-fit: cover;">
+                    {% else %}
+                    <div class="bg-secondary h-100 d-flex align-items-center justify-content-center">
+                        <span class="text-white">Нет изображения</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ service.name }}</h5>
+                        <p class="card-text">{{ service.description|truncatewords:30 }}</p>
+                        <p class="h5 text-primary mb-2">{{ service.price }} руб.</p>
+                        <p class="card-text">
+                            <small class="text-muted">Врач: {{ service.doctor.first_name }} {{ service.doctor.last_name }}</small>
+                        </p>
+                        <a href="{% url 'medservices:service_detail' service.pk %}" class="btn btn-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">Услуги временно недоступны</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
